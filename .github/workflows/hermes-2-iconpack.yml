@@ -28,11 +28,20 @@ jobs:
           git add -A
           git -c user.name=hermes -c user.email=hermes@localhost commit -q -m "hermes branding"
 
-      - name: Write icon pack + script
+      - name: Prepare folders
         run: |
           set -euo pipefail
           mkdir -p "$RUNNER_TEMP/hermes-assets"
-          base64 -d > "$RUNNER_TEMP/hermes-assets/Oligarch.icons" <<'HERMES_B64_ICONPACK'
+
+      - name: Write Oligarch.icons (prepare)
+        run: |
+          set -euo pipefail
+          rm -f "$RUNNER_TEMP/hermes-assets/Oligarch.icons"
+
+      - name: Write Oligarch.icons part 1/13
+        run: |
+          set -euo pipefail
+          base64 -d >> "$RUNNER_TEMP/hermes-assets/Oligarch.icons" <<'HERMES_B64_ICONPACK_1'
           UEsDBBQAAAAIACpXiF0s4zWWWQkAAL8sAAANAAAAbWV0YWRhdGEuanNvbpVaTZPjNg6951dM9Tkz1ZZ7/LGnveaye8uVRUu0xLRE
           akjKTieV/x6QlNyGANmaOXSN7UeKJICHB1B///IF/r34slGd/F05r615+c+Xza/5+16W7/+TnYKvXv7f6lq6snm5++23Kv5SDj7Y
           7pvaFq97tT18lZvd6eubgj/y7XT+Ks+b0+H0Vm23ZTkNlkNorIuD/zvNK6yrp58vt5W8bL5tpm91aY2H7/5OH/NXph+C6HQZoVd5
@@ -273,6 +282,12 @@ jobs:
           xMoYQAQAAEAEAAAOAAAAMTAwMDY5MDk1Mi5wbmeJUE5HDQoaCgAAAA1JSERSAAAAQAAAAEAIBgAAAKppcd4AAAAJcEhZcwAACxMA
           AAsTAQCanBgAAAPySURBVHic7ZprqE5ZGMeX+yCXcgwllxFROvmm5jAz7pcPSmKQhJDSXF0axiXJ5YMiQvngg6QkDEoNPrrFB+WS
           5JYyV8elaWIYl58e78K2zrPf83rP3mvvV+v37Zz2u//PWvt5nrXW8yxjAoFAIBAIBAL5AWgC9AemAwuBRcAcYAjQ2nysAP2AbcB9
+          HERMES_B64_ICONPACK_1
+
+      - name: Write Oligarch.icons part 2/13
+        run: |
+          set -euo pipefail
+          base64 -d >> "$RUNNER_TEMP/hermes-assets/Oligarch.icons" <<'HERMES_B64_ICONPACK_2'
           4nkGHAfGA03NxwDQEdgBPOfDuAgMNJUMMBm4S/m8BJaaSgPoBBwsMrA/gF3ACmAxsAE4YUNAY7upFIChwJ8xA7kEjJNEGPPbbsCW
           mHBZWgnZfRXwQjH+P/ulS0psEvvA30o41Jg8ArQHjsZ89VNA3zLe2UuZhAtx3pMZQG/gqjJwceOVDTEYGKR41DiTF4CvgAcxSW5I
           QhpbnXf/avIAMNbGtubynRLU6eEkxadAq6TeXxbA1JglayfQIgW9045OIt5VFsAMJS4lQy9JUVP2CVFmpaVVFGCSskbL37NNigA/
@@ -513,6 +528,12 @@ jobs:
           9WSNewZanvolbSaBIVfcuHpbstiq/ZvGXTS/BqnsS/WZWWOfBnjKc7LD1YDW6z6PZbB7wrBbX2Psdz37lbXYD6HNyShtrnbp/IXn
           4yRwe4LNfGDAszlYq7QF2j0fL9diP4R2aKM0uxrRWfkvz88x4Apj7JW61vsVXs19BdEfnp/3a/XhjEkoV5saWG7MB18C0yJjpgFf
           eWPEpiVnzFmer2/zOOnznFyWJxn19SKjOaC9QJnxPzX+f6FAvMs9X715nAx4TiYXSGgS8LZxkHtiWuhviU2BeFM8fyfH9QQIYg+8
+          HERMES_B64_ICONPACK_2
+
+      - name: Write Oligarch.icons part 3/13
+        run: |
+          set -euo pipefail
+          base64 -d >> "$RUNNER_TEMP/hermes-assets/Oligarch.icons" <<'HERMES_B64_ICONPACK_3'
           Qzq7ZAJ1BQh1AvpCPQIRnxcAHyUc/MdS2QWIE+QROOI5qS+puozSFCiGPwkezuPkw6LLoOFzpfFoRfk3i97PEOfBEMvgxiJCyHj+
           N5GdTQUn3SBCqNVzsjNnMjNiZnp5c/S8fuS7j9hclTPme56vFXmc1HtO+muZnbWN9XTMO77fgSWRsUv0N59+9ZH5jbAWQ6IgixVD
           RndHWOYyIFJXlzOLQ0CDYXOt/mexy5LPMbEfCVIOC7o5Icp2lwJwX8zVFLaJ+kuwrdMxFuLz3gzxfa2xJs0mFmknGfp8dspt/5OR
@@ -753,6 +774,12 @@ jobs:
           ua4Gni3x5sfiB+ChkJtiaY46xm9IigbDKyo3M2kMhWZZuteb9M7wA+An9Y7fge81fMkN9Dyfuzt4rnKcAR/6SvfcAKY4ymSZwOqK
           CMx2e5vvj4TI8yot/DJH1odeUVesGWKaIp0O+fJsZ06l5R+DuqlrT+/OCpEF3VTbPgW6IM4WecUANDq6QSPo9GWMkbIu0RcmeNz+
           8qJklQU94eVNjgtD+jq0yVdFBqTCTY77CXvgVXbPB0aHFo29PhzRF59r9DnsdL1QrdUG5mTNBm/WokoMdzSDn8jaULHTPgbyJqfg
+          HERMES_B64_ICONPACK_3
+
+      - name: Write Oligarch.icons part 4/13
+        run: |
+          set -euo pipefail
+          base64 -d >> "$RUNNER_TEMP/hermes-assets/Oligarch.icons" <<'HERMES_B64_ICONPACK_4'
           7M+HnsKTnCKhT11sSVoEugvJ7UcLDL/WWC8NiRxKy9h1uUva4w2GX5iu1KJmm74p7tdMcFD/36Pf2rUcrtgVWxVVVFFFFVUkx/AP
           Xv2tgxsWaEIAAAAASUVORK5CYIJQSwMECgAAAAAAAbQhXHNTDqM6BQAAOgUAAA4AAAAxMDAwNjkwOTgzLnBuZ4lQTkcNChoKAAAA
           DUlIRFIAAABAAAAAQAgGAAAAqmlx3gAAAAlwSFlzAAALEwAACxMBAJqcGAAABOxJREFUeJztmmuIVVUUx7c2ZY6hWQaWNY5RBiGS
@@ -916,12 +943,4 @@ jobs:
           fBLjeGc2UqGr0wSqNMkcCOms0WMxhlfA4HQJhStc0mbD0mkz1CT8XxupkRxh4IlKEkSyBNOk0SGlEiIaYLrJXA9RDoD5wvdVKgVT
           YiUO3z46S3baT+CI+b0mar8J7Jy8mhTVA3QyKR6V4ULlEYAbwreRNkQOCZEylWaFkS1CZI3yZmnsq63SWLkXkyIuxdFHtoSKhNB1
           lWbl8Z5p3SCh0r1FRuM3SfFPm5zu2820JtiyPzPi3SY3muCNkitMh2eGRf1s3RJr0th3XXyps6XtrMKeJDS6Hf4hcAzYZIqT43Ub
-          K9ADaKuCAHQCBgCjzOquu0/3mkdPZ29Coa9+nrINgX5fGXpGQ5MjV+/caEWDHnyJ9cGLdvl1HmmXr5Nb4ER9MLFfR2EhKi/E6K7R
-          /ckbEvrBRBiVWF2ILDVrQLUpfTV/MqNv12Do5/yJSVPrNWQHsAQYC/RVqQSBx+hPvj7Rvvj4+Pj4qL/8BmIBWOcH9VLqAAAAAElF
-          TkSuQmCCUEsDBAoAAAAAAAG0IVzoZoe+6wUAAOsFAAAOAAAAMTAwMDY5MDk5My5wbmeJUE5HDQoaCgAAAA1JSERSAAAAQAAAAEAI
-          BgAAAKppcd4AAAAJcEhZcwAACxMAAAsTAQCanBgAAAWdSURBVHic7ZppbFVVEMdfq6BgwFiN7GCMUNS4AFI/ViqxLnzSqiAa4xJp
-          tPpVjcgH8SORiEsUEjRBymKj8YsbqIHIZqtVRAQX1CCJUYKG1mpT6M9M3jS5mZ57z7nv3dfW5P6Tl7zcO9s5d86ZOTOnUMiRI0eO
-          HDly5MiRI3MAU4FbgCeB14FtwEHgOHAC6Nef/P9D321T2ieAm4Ephf8LgLHA7cA64AjZ4UdgrcoeWxhJAKqAG4BNQDeVh+hoBRaK
-          7uEc+CjgQeAbhg8HgAeAM4d68HcA36U0VtZ6O/AUUA/UAufor1afLVcaoU2Dw0DTUAx8BvB+CQOX5XFJCj0zgc0lTMR7wPRKDX4J
-          cDKlQeIl88rQOR/4PqVOsXFJlgM/A3g+Rlkf8BrQ5ngn4ey8DPTXANsd8ts0XIoNLqwW28tVPhp4M0bBDmA2UAeccgx+VLmDNxuu
-          nY
+          K9ADaKuCAHQCBgCj
