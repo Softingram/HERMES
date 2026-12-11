@@ -4,19 +4,12 @@
 #   * starts automatically when these workflow files are pushed (any branch)
 #   * or manually: Actions -> "Hermes 3 - Build APK" -> Run workflow
 # Also draws every toggle switch from the supplied toggle artwork (step 'Apply Hermes switches').
+# Needs repository secrets: API_ID, API_HASH, GOOGLE_SERVICES_JSON, KEYSTORE_BASE64, KEYSTORE_PASSWORD, KEY_PASSWORD (KEY_ALIAS optional).
 # Output: artifact "Hermes-apk" (Hermes.apk, universal: armeabi-v7a, arm64-v8a, x86, x86_64).
 name: Hermes 3 - Build APK
 
 on:
   workflow_dispatch:
-    inputs:
-      target:
-        description: "Which build to make"
-        type: choice
-        default: release
-        options:
-          - release      # org.telegram.messenger      (TMessagesProj_App, assembleAfatRelease)
-          - standalone   # org.telegram.messenger.web  (TMessagesProj_AppStandalone, assembleAfatStandalone)
   push:
     branches: ["**"]
     paths:
@@ -42,7 +35,6 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 360
     env:
-      TARGET: ${{ github.event.inputs.target || 'release' }}
       ANDROID_NDK_VERSION: 27.2.12479018
     steps:
       - name: Free disk space
@@ -624,6 +616,54 @@ jobs:
           echo "ANDROID_SDK_ROOT=$SDK" >> "$GITHUB_ENV"
           echo "ANDROID_NDK_HOME=$SDK/ndk/${ANDROID_NDK_VERSION}" >> "$GITHUB_ENV"
 
+      - name: Configure API id, Firebase and signing (repository secrets)
+        env:
+          API_ID: ${{ secrets.API_ID }}
+          API_HASH: ${{ secrets.API_HASH }}
+          GOOGLE_SERVICES_JSON: ${{ secrets.GOOGLE_SERVICES_JSON }}
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+        run: |
+          set -euo pipefail
+          miss=""
+          [ -n "$API_ID" ] || miss="$miss API_ID"
+          [ -n "$API_HASH" ] || miss="$miss API_HASH"
+          if [ -n "$miss" ]; then
+            echo "::error::Missing repository secrets:$miss  (Settings > Secrets and variables > Actions)"
+            exit 1
+          fi
+          case "$API_ID" in *[!0-9]*) echo "::error::API_ID must be digits only"; exit 1;; esac
+          F=TMessagesProj/src/main/java/org/telegram/messenger/BuildVars.java
+          sed -i "s/public static int APP_ID = [0-9]*;/public static int APP_ID = ${API_ID};/" "$F"
+          sed -i "s/public static String APP_HASH = \"[0-9a-fA-F]*\";/public static String APP_HASH = \"${API_HASH}\";/" "$F"
+          grep -q "APP_ID = ${API_ID};" "$F" || { echo "::error::could not set APP_ID"; exit 1; }
+          grep -q "APP_HASH = \"${API_HASH}\";" "$F" || { echo "::error::could not set APP_HASH"; exit 1; }
+
+          PKG=org.telegram.messenger
+          if [ -n "$GOOGLE_SERVICES_JSON" ]; then
+            printf '%s' "$GOOGLE_SERVICES_JSON" > TMessagesProj_App/google-services.json
+            PKG="$(python3 -c "import json;print(json.load(open('TMessagesProj_App/google-services.json'))['client'][0]['client_info']['android_client_info']['package_name'])")"
+          fi
+          echo "APP_PACKAGE=$PKG" >> "$GITHUB_ENV"
+          echo "application id: $PKG"
+
+          if [ -n "$KEYSTORE_BASE64" ]; then
+            printf '%s' "$KEYSTORE_BASE64" | tr -d ' \r\n' | base64 -d > TMessagesProj/config/release.keystore
+            ALIAS="${KEY_ALIAS:-}"
+            if [ -z "$ALIAS" ]; then
+              ALIAS="$(keytool -list -keystore TMessagesProj/config/release.keystore -storepass "$KEYSTORE_PASSWORD" 2>/dev/null | awk -F, '/PrivateKeyEntry/ {print $1; exit}')"
+            fi
+            [ -n "$ALIAS" ] || { echo "::error::cannot read the key alias from the keystore (wrong KEYSTORE_PASSWORD?) - or add a KEY_ALIAS secret"; exit 1; }
+            echo "ORG_GRADLE_PROJECT_RELEASE_STORE_PASSWORD=$KEYSTORE_PASSWORD" >> "$GITHUB_ENV"
+            echo "ORG_GRADLE_PROJECT_RELEASE_KEY_PASSWORD=${KEY_PASSWORD:-$KEYSTORE_PASSWORD}" >> "$GITHUB_ENV"
+            echo "ORG_GRADLE_PROJECT_RELEASE_KEY_ALIAS=$ALIAS" >> "$GITHUB_ENV"
+            echo "signing with your keystore, alias: $ALIAS"
+          else
+            echo "::warning::KEYSTORE_BASE64 not set - using the repo's test keystore"
+          fi
+
       - name: Cache Gradle
         uses: actions/cache@v4
         with:
@@ -637,11 +677,7 @@ jobs:
         run: |
           set -euo pipefail
           chmod +x gradlew
-          if [ "$TARGET" = "standalone" ]; then
-            ./gradlew --stacktrace --no-daemon :TMessagesProj_AppStandalone:assembleAfatStandalone
-          else
-            ./gradlew --stacktrace --no-daemon :TMessagesProj_App:assembleAfatRelease
-          fi
+          ./gradlew --stacktrace --no-daemon -PAPP_PACKAGE="$APP_PACKAGE" :TMessagesProj_App:assembleAfatRelease
 
       - name: Collect APK
         run: |
