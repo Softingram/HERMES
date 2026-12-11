@@ -18,11 +18,20 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Write assets + patch script
+      - name: Prepare folders
         run: |
           set -euo pipefail
           mkdir -p "$RUNNER_TEMP/hermes-assets"
-          base64 -d > "$RUNNER_TEMP/hermes-assets/logo.png" <<'HERMES_B64_LOGO'
+
+      - name: Write logo.png (prepare)
+        run: |
+          set -euo pipefail
+          rm -f "$RUNNER_TEMP/hermes-assets/logo.png"
+
+      - name: Write logo.png part 1/3
+        run: |
+          set -euo pipefail
+          base64 -d >> "$RUNNER_TEMP/hermes-assets/logo.png" <<'HERMES_B64_LOGO_1'
           iVBORw0KGgoAAAANSUhEUgAABAAAAAQACAIAAADwf7zUAADFkklEQVR42uzdZ5RU553g/6fuvVWdmxwEQgSBAJFEztCAECJISJa1
           9jic0Xg8Oy+8nuPZ8ZzdPbPe83c44yDLlu2x5bC2NZZsaTyyJFAABUAEgciIIKAROefUqarurfq/eMyz11V1n/tUd9Nd3f39HB2d
           pqmuqr5ddD2/5/kFIQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
@@ -263,6 +272,12 @@ jobs:
           P1Jdt27dr371K14PAAEA2oloNDp+/HjbtmUjGrk57R8KFtodP982PkHb5Dm/XPXS8TfVCc3IF2GZP0EVzEEZPiajzUweSJPXJK+2
           4zidO3euqalZs2bNypUr4/H40KFDS0pKhK9Cwz+dTZ7VmLzHd4QRvBEDrb7SzffpdcAAoKDW3K34Mwo9Kcp5oZol4z9jn8KyrN/8
           5jcbN24kLAQIANBOjoYTicSoUaO6desmRwHIBWXOFjT+gtR8W+xrmvebDA7LmYmUMwzQrPCa2LxCf8+G32bOsuPsd99oNFpRUXHt
+          HERMES_B64_LOGO_1
+
+      - name: Write logo.png part 2/3
+        run: |
+          set -euo pipefail
+          base64 -d >> "$RUNNER_TEMP/hermes-assets/logo.png" <<'HERMES_B64_LOGO_2'
           2rV33nlnxYoV0Wj0nnvuKSoqkglaKgyQf2SzFu3+BKCDv8LNv/3mPSdUvzPT6fS3vvWt48ePMwEAIACAaB9lAJ7n9e7de+DAgfF4
           XGaoi4DUf03Pe8MseZOpXiYHC5pnIgI29UMbFgnjGWQmZQb+0cL6NqPZT1IWCcjxYSUlJdeuXXv99dc3btzYuXPnoUOHyjuXt1GD
           hOlkX4DN7Bu3TmrFzvoEAAV7HJExirEFLpQaYCJ/yRw+fPh73/teXV0dv2QAAgCIdlMGUFJSMnr06Hg8LjNtTFpPZqxZ/evdnKn5
@@ -503,6 +518,12 @@ jobs:
           doSVd6u0Pb3dHMc5ceLEj370o6tXr9ICCCAAAJD34sDzvNOnT1dVVVmWJTNrmyXhR4R19swugQ2q6w26Z02trf4pBT2QvgN6zq8V
           BsW+OW9jOCdBfw/6e9P/MfTqmXwvQohoNHro0KGbN282YmUpQ4tUKvXWW28NHjx49OjRcvufEwBouK5r2/bGjRt//vOfqyoUAAQA
           APJbgV25ciWVSk2ZMqWhoUGVYxpm5Gs2nk3W4prMH8PElZzNeUyqZkWehcgm5QfCLC8/r435oNtnnDyYtFTKd0aYvhmUXP1fvnz5
+          HERMES_B64_LOGO_2
+
+      - name: Write logo.png part 3/3
+        run: |
+          set -euo pipefail
+          base64 -d >> "$RUNNER_TEMP/hermes-assets/logo.png" <<'HERMES_B64_LOGO_3'
           yJEjTVwWu6775ptvDh06dNSoUe24LxABQLOQWWfLly9fuXIl+T9AIaCXM9BW1yV/+tOf9u/f37lzZ1mOGbrTr+n+mbNrvjBoWRPU
           EFMYT6s1DDw0++iqYb+4VahqsoMe+uj6wmjNpn7QeYXm2xcBSVxNvJI5pdPpw4cPN3FpKyuJ6+vrv/jFL65YsSIWi+knCaCD71k4
           juN53gcffMDVAAQnAACaMhYglUqdPn161qxZ6lhAv9jVJ5AIbe+d0L3njNtkz9jKGEQlfMOw/FO3TBa+wriMQb+gz4gW8moDmnEg
@@ -699,8 +720,17 @@ jobs:
           AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
           AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMD18j/CGaFYatN+gQAA
           AABJRU5ErkJggg==
-          HERMES_B64_LOGO
-          base64 -d > "$RUNNER_TEMP/hermes-assets/splash.png" <<'HERMES_B64_SPLASH'
+          HERMES_B64_LOGO_3
+
+      - name: Write splash.png (prepare)
+        run: |
+          set -euo pipefail
+          rm -f "$RUNNER_TEMP/hermes-assets/splash.png"
+
+      - name: Write splash.png part 1/3
+        run: |
+          set -euo pipefail
+          base64 -d >> "$RUNNER_TEMP/hermes-assets/splash.png" <<'HERMES_B64_SPLASH_1'
           iVBORw0KGgoAAAANSUhEUgAABAAAAAQACAIAAADwf7zUAADNPUlEQVR42uzdd5xb5ZX4/0e6V5o+494L4N67x8YF3Au2ARtIgYRA
           SEg2yf6yu9nsflMoSyhLCZCQUEMJNaHaYJu4G9x7txn3Nq5jj8eeIulK+v3xxM9eJN2rq/GMZkb6vHm9eM3IGpUraeac555zHiEA
           AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
@@ -911,11 +941,4 @@ jobs:
           kgeA+o+GfaCG/wAHg8F58+bpui4jV5uB91Z/j22CeKvKe5t5/Db5g00eklC+Iax7FawGB9n0KogE90mI2RUQCoWaNWvm9/t/9atf
           zZo1a/v27bquy3hFdg/b52BJC0z5yEA05A5gTdPKy8u3bNnC0QAEZwCAdP6L6Ha7S0pKmjdv3qFDB7k7lZM6FvszAAm12CZ6TiCh
           W7a/tbh3IeIN9hHWexTYbzpmvppc5g8Gg5qm5efn79279+OPPw6HwwMGDMjIyDAMwz4FAiAcL//v27fvkUcekZv0cUwAEgAgrR0/
-          fnzgwIFer9fcGOewJDciJjaXy9tH1eayFnG5Pt7hLgTmRMW+Ekk42KPAvBifUHG//dkG4XhPZdmlIOXk5ASDwc8//3z16tXdunVr
-          165dKBSKbkIAUI09gBcuXPjee+8xABQgAQAE+4JVVFRcvHhxwIAB8iRAzD5gh3tUOal9jzshVHy911Y42H3MyWz+uM3NEWlMdP+r
-          +QpO1vtjXs1+nqmMS3Jzcw8dOvThhx+GQqEhQ4Z4PB55KoAcAKhet7E84fncc89t3Lgx5s4nAEgAgPT66yi7gVu1anXVVVeVl5fr
-          um4O962Wn2MuZsddL7eamu+wtl7E24XA/mv74iL7Ip+Esh3727E5ICpzyMrKCoVCCxYsWLNmTa9evdq0aaNOBSR/UGPERNSGOAAe
-          Ir3rf1wuV1VV1YMPPnjq1ClGAAEkAAD+GWPt37+/X79+jRo1MgzDqhrHyb5dNgFu3Fp5h03AcZONhMJxEW+vYptIPW4PQDXqhVRv
-          gK7reXl5+/bt+/jjj7Ozs+WAoEAgkPwc4Ap3Ka7B4TBAopU/MtzXNG3Hjh2///3v/X4/RwYgAQAghBBut9vn8508eXLgwIFCiGAw
-          GHEGQCSy7VTc9MBmJbsGNwKL+ZCclPjbPFrhePcA86GzOedg89zD4bBhGLIrYN68eVu3bu3fv3/z5s1lMQP7fAEOk0nZZP/xxx9/
-          8sknNAAAJAAAhHki0NmzZysrK/v161dVVWXektbJ9B77CZgi3m5fcevjnfy4fTGP88Dd6gxA3FJ+59VKTk4LyBdF
+          fnzgwIFer9fcGOewJDciJjaXy9tH1eayFnG5Pt7
