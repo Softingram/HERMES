@@ -61,11 +61,20 @@ jobs:
           grep -q '<string name="AppName">Hermes</string>' TMessagesProj/src/main/res/values/strings.xml
           echo "patches applied"
 
-      - name: Apply Hermes switches (toggle artwork)
+      - name: Prepare folders
         run: |
           set -euo pipefail
           mkdir -p "$RUNNER_TEMP/sw"
-          base64 -d > "$RUNNER_TEMP/sw/sw_track_on.webp" <<'HERMES_B64_SW1'
+
+      - name: Write sw_track_on.webp (prepare)
+        run: |
+          set -euo pipefail
+          rm -f "$RUNNER_TEMP/sw/sw_track_on.webp"
+
+      - name: Write sw_track_on.webp part 1/1
+        run: |
+          set -euo pipefail
+          base64 -d >> "$RUNNER_TEMP/sw/sw_track_on.webp" <<'HERMES_B64_SW1_1'
           UklGRo4pAABXRUJQVlA4IIIpAACwzQCdASp6AiIBPhUKhEGhBHbBGAQAUSzt3gPWa9Budn//w1aw/+WgTkKdN659ys3Gavv+x2g8
           h/Kv434+e1Tbf7797P25/y3KUHd9iff77j/h/2e/uf//+q/qI/sP+x9gr+Kfyb+wf3j/Af5r+x///wReYr+r/2n/e/4P97fmU9Kn
           +G/1P4zfIF/Qf6v/1Pz/+b/1YvQT/bP/6+ud/5/9D8NP7Sf9//SfA1/K/7X/tfz62Pyab1+/d8t97EdKF6f8P/h/yu/NL70d0fAF
@@ -208,8 +217,17 @@ jobs:
           j3tJpO0OfstZV0VEg2h+p5FjsvzssG3x22LdF6YF6oGU5HJCKzTqXteHRR/7LRRegY/iBoeSFo0/tFyj+HvGDkYlYTwR92m/RZzS
           u1V4ydzF6KlyFLiCwNxgbIFHpEiOoRktjMqrhs1vS7kBBBnMSNB0v0Qkyo0t+EIc1GEKccV5tv1OHxmqfOza9EsbZS5bPWxwJy7I
           Pa+IR045UQPD0A6OeaOXeBNAADlNSD937jRIhXMh/pp/SCGvepG4O7wkzt4AAAAAoNnhxP5RIydKX/FEAcZNtoBWLywAAAA=
-          HERMES_B64_SW1
-          base64 -d > "$RUNNER_TEMP/sw/sw_track_off.webp" <<'HERMES_B64_SW2'
+          HERMES_B64_SW1_1
+
+      - name: Write sw_track_off.webp (prepare)
+        run: |
+          set -euo pipefail
+          rm -f "$RUNNER_TEMP/sw/sw_track_off.webp"
+
+      - name: Write sw_track_off.webp part 1/1
+        run: |
+          set -euo pipefail
+          base64 -d >> "$RUNNER_TEMP/sw/sw_track_off.webp" <<'HERMES_B64_SW2_1'
           UklGRvoVAABXRUJQVlA4IO4VAABQpQCdASp6AiIBPhUKg0GhBKKIBABRLS3cLiPEuxDoYZvGsKMB2hHFen2c3ZXtkaD1fvn3M8ll
           7I6BH8s/GP4b8q/i3258Aj8T/mn+E/Kj8mOdVzP/kPy+5ufEA/V7/S/mRzYdAD+Z/1//af3f2Qv9L/Q/lj7yPqP/xf5T4Dv5X/XP
           9X/d/79/6f9B2xHtAfrQHHBSBLd6gtTxH9eIkVU3lRdYmuI9aoeVohPmVGcoVLHl/I7QY0kSBkxEHhPOT38ykNPyO0GNJEgZMRB4
@@ -286,8 +304,17 @@ jobs:
           VBH3cRMmG8glrpqEP2I3/TwXNten0m/RLuYGdip9RCwgjRaE5jkPuSwGgjOiyk/af/Su0imbISbiDl29R4rIK5KtF3XJgQAQ3yzO
           dbV3qNppn8upZuD3qLnfcSU/ZxddI+xm+B6+Yg+Haka0ciT5BXMSmERdzDC9lWRvKIsus3LH1FzhueQBARvQWW6Wy3ncNaGneaxp
           Tz34eEcYAAAA
-          HERMES_B64_SW2
-          base64 -d > "$RUNNER_TEMP/sw/sw_thumb.webp" <<'HERMES_B64_SW3'
+          HERMES_B64_SW2_1
+
+      - name: Write sw_thumb.webp (prepare)
+        run: |
+          set -euo pipefail
+          rm -f "$RUNNER_TEMP/sw/sw_thumb.webp"
+
+      - name: Write sw_thumb.webp part 1/1
+        run: |
+          set -euo pipefail
+          base64 -d >> "$RUNNER_TEMP/sw/sw_thumb.webp" <<'HERMES_B64_SW3_1'
           UklGRmBDAABXRUJQVlA4WAoAAAAQAAAAhQEAAQEAQUxQSDgMAAABf8agbSNJ58zt8ef8H4OIyM3f8pSvMRAdkPaglnuLESb3kZxD
           7nmM3EN+JNwGYNs2gAA70f8nd8Epa0T/JwDT3I+94tkN0inSC4rwjLrHaHugFNpO4wPod6Mk+g3UMABlnMHyhBI3HfLK439WCuKQ
           V+NqBbJqYwdZEoCgqoFjNIAdognYDrCmAPucVoBbOoOtPIntGQzGbRs5kvove3cvaC98I2ICOOjVAOaBmgpyuDBucJB8y2mP9iYv
@@ -519,7 +546,11 @@ jobs:
           DkXoccxxUBHAh5TXrxYEFegMXwJQwkQAO/c1/XTmhHuxHEr2t60SvP1+kzyC6lHyju2tl/zsCUxZqoalDuytAu3ZVBm3kbPhN3lj
           e6PMgvbYCX616eCXaI7HlwZzbtdTl0uyM/InlwP5bM6zse+MA4R3xfqaNLVW0lyDktKem1/PJILktzaZNguqEUqrj5O1QADbPNc3
           ZAAAAAAA
-          HERMES_B64_SW3
+          HERMES_B64_SW3_1
+
+      - name: Write switch.py
+        run: |
+          set -euo pipefail
           cat > "$RUNNER_TEMP/switch.py" <<'HERMES_PY_EOF'
           #!/usr/bin/env python3
           """Hermes switches: every toggle in the app is drawn from the supplied toggle artwork.
@@ -594,6 +625,10 @@ jobs:
           open(p, "w", encoding="utf-8", newline="").write(s)
           print("Switch.java patched")
           HERMES_PY_EOF
+
+      - name: Apply Hermes switches (toggle artwork)
+        run: |
+          set -euo pipefail
           python3 "$RUNNER_TEMP/switch.py" "$GITHUB_WORKSPACE" "$RUNNER_TEMP/sw"
 
 
