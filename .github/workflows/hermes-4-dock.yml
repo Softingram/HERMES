@@ -1,0 +1,191 @@
+# Softgram 4 - dock (bottom tab bar).
+# Chats / Contacts / Settings in the bottom bar use the icon pack's tab icons (filled when selected).
+# Called by hermes-3-build.yml. Upload all four hermes-*.yml files into .github/workflows (with the leading dot).
+name: Softgram 4 - Dock
+
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  data51:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Prepare
+        run: mkdir -p "$RUNNER_TEMP/d"
+      - name: Piece 1/1
+        run: |
+          cat > "$RUNNER_TEMP/d/dock.py.000" <<'HERMES_D_5_1_1'
+          IyEvdXNyL2Jpbi9lbnYgcHl0aG9uMwoiIiJTb2Z0Z3JhbSBkb2NrOiB0aGUgYm90dG9tIHRhYiBiYXIgKENoYXRzIC8gQ29udGFj
+          dHMgLyBTZXR0aW5ncykgdXNlcyB0aGUgaWNvbiBwYWNrJ3MgdGFiIGljb25zIGluc3RlYWQgb2YgdGhlIHN0b2NrIGFuaW1hdGlv
+          bnMuCnVzYWdlOiBkb2NrLnB5IDxyZXBvLXJvb3Q+IiIiCmltcG9ydCBvcywgcmUsIHN5cwpST09UID0gb3MucGF0aC5hYnNwYXRo
+          KHN5cy5hcmd2WzFdKQpJQ09OUyA9IHsic29mdGdyYW1fdGFiX2NoYXRzIjogWyIwIDAgMjU2IDI1NiIsICJNMjMyLjA3IDE4Ni43
+          NmE4MCA4MCAwIDAgMC02Mi41LTExNC4xN2E4MCA4MCAwIDEgMC0xNDUuNjQgNjYuMTdsLTcuMjcgMjQuNzFhMTYgMTYgMCAwIDAg
+          MTkuODcgMTkuODdsMjQuNzEtNy4yN2E4MC40IDgwLjQgMCAwIDAgMjUuMTggNy4zNWE4MCA4MCAwIDAgMCAxMDguMzQgNDAuNjVs
+          MjQuNzEgNy4yN2ExNiAxNiAwIDAgMCAxOS44Ny0xOS44NlpNNjIgMTU5LjVhOC4zIDguMyAwIDAgMC0yLjI2LjMyTDMyIDE2OGw4
+          LjE3LTI3Ljc2YTggOCAwIDAgMC0uNjMtNkE2NCA2NCAwIDEgMSA2NS44IDE2MC41YTggOCAwIDAgMC0zLjgtMW0xNTMuNzkgMjgu
+          NzNMMjI0IDIxNmwtMjcuNzYtOC4xN2E4IDggMCAwIDAtNiAuNjNhNjQuMDUgNjQuMDUgMCAwIDEtODUuODctMjQuODhhNzkuOTMg
+          NzkuOTMgMCAwIDAgNzAuMzMtOTMuODdhNjQgNjQgMCAwIDEgNDEuNzUgOTIuNDhhOCA4IDAgMCAwLS42MyA2LjA0WiIsICJub256
+          ZXJvIl0sICJzb2Z0Z3JhbV90YWJfY2hhdHNfYWN0aXZlIjogWyIwIDAgMjU2IDI1NiIsICJNMjMyLjA3IDE4Ni43NmE4MCA4MCAw
+          IDAgMC02Mi41LTExNC4xN2E4MCA4MCAwIDEgMC0xNDUuNjQgNjYuMTdsLTcuMjcgMjQuNzFhMTYgMTYgMCAwIDAgMTkuODcgMTku
+          ODdsMjQuNzEtNy4yN2E4MC40IDgwLjQgMCAwIDAgMjUuMTggNy4zNWE4MCA4MCAwIDAgMCAxMDguMzQgNDAuNjVsMjQuNzEgNy4y
+          N2ExNiAxNiAwIDAgMCAxOS44Ny0xOS44NlptLTE2LjI1IDEuNDdMMjI0IDIxNmwtMjcuNzYtOC4xN2E4IDggMCAwIDAtNiAuNjNh
+          NjQuMDUgNjQuMDUgMCAwIDEtODUuODctMjQuODhhNzkuOTMgNzkuOTMgMCAwIDAgNzAuMzMtOTMuODdhNjQgNjQgMCAwIDEgNDEu
+          NzUgOTIuNDhhOCA4IDAgMCAwLS42MyA2LjA0IiwgIm5vbnplcm8iXSwgInNvZnRncmFtX3RhYl9jb250YWN0cyI6IFsiMCAwIDI1
+          NiAyNTYiLCAiTTEyOCAyNGExMDQgMTA0IDAgMSAwIDEwNCAxMDRBMTA0LjExIDEwNC4xMSAwIDAgMCAxMjggMjRNNzQuMDggMTk3
+          LjVhNjQgNjQgMCAwIDEgMTA3Ljg0IDBhODcuODMgODcuODMgMCAwIDEtMTA3Ljg0IDBNOTYgMTIwYTMyIDMyIDAgMSAxIDMyIDMy
+          YTMyIDMyIDAgMCAxLTMyLTMybTk3Ljc2IDY2LjQxYTc5LjY2IDc5LjY2IDAgMCAwLTM2LjA2LTI4Ljc1YTQ4IDQ4IDAgMSAwLTU5
+          LjQgMGE3OS42NiA3OS42NiAwIDAgMC0zNi4wNiAyOC43NWE4OCA4OCAwIDEgMSAxMzEuNTIgMCIsICJub256ZXJvIl0sICJzb2Z0
+          Z3JhbV90YWJfY29udGFjdHNfYWN0aXZlIjogWyIwIDAgMjU2IDI1NiIsICJNMTcyIDEyMGE0NCA0NCAwIDEgMS00NC00NGE0NC4w
+          NSA0NC4wNSAwIDAgMSA0NCA0NG02MCA4QTEwNCAxMDQgMCAxIDEgMTI4IDI0YTEwNC4xMSAxMDQuMTEgMCAwIDEgMTA0IDEwNG0t
+          MTYgMGE4OC4wOSA4OC4wOSAwIDAgMC05MS40Ny04Ny45M0M3Ny40MyA0MS44OSAzOS44NyA4MS4xMiA0MCAxMjguMjVhODcuNjUg
+          ODcuNjUgMCAwIDAgMjIuMjQgNTguMTZBNzkuNyA3OS43IDAgMCAxIDg0IDE2NS4xYTQgNCAwIDAgMSA0LjgzLjMyYTU5LjgzIDU5
+          LjgzIDAgMCAwIDc4LjI4IDBhNCA0IDAgMCAxIDQuODMtLjMyYTc5LjcgNzkuNyAwIDAgMSAyMS43OSAyMS4zMUE4Ny42MiA4Ny42
+          MiAwIDAgMCAyMTYgMTI4IiwgIm5vbnplcm8iXSwgInNvZnRncmFtX3RhYl9jYWxscyI6IFsiMCAwIDI1NiAyNTYiLCAibTIyMi4z
+          NyAxNTguNDZsLTQ3LjExLTIxLjExbC0uMTMtLjA2YTE2IDE2IDAgMCAwLTE1LjE3IDEuNGE4IDggMCAwIDAtLjc1LjU2TDEzNC44
+          NyAxNjBjLTE1LjQyLTcuNDktMzEuMzQtMjMuMjktMzguODMtMzguNTFsMjAuNzgtMjQuNzFjLjItLjI1LjM5LS41LjU3LS43N2Ex
+          NiAxNiAwIDAgMCAxLjMyLTE1LjA2di0uMTJMOTcuNTQgMzMuNjRhMTYgMTYgMCAwIDAtMTYuNjItOS41MkE1Ni4yNiA1Ni4yNiAw
+          IDAgMCAzMiA4MGMwIDc5LjQgNjQuNiAxNDQgMTQ0IDE0NGE1Ni4yNiA1Ni4yNiAwIDAgMCA1NS44OC00OC45MmExNiAxNiAwIDAg
+          MC05LjUxLTE2LjYyTTE3NiAyMDhBMTI4LjE0IDEyOC4xNCAwIDAgMSA0OCA4MGE0MC4yIDQwLjIgMCAwIDEgMzQuODctNDBhLjYu
+          NiAwIDAgMCAwIC4xMmwyMSA0N2wtMjAuNjcgMjQuNzRhNiA2IDAgMCAwLS41Ny43N2ExNiAxNiAwIDAgMC0xIDE1LjdjOS4wNiAx
+          OC41MyAyNy43MyAzNy4wNiA0Ni40NiA0Ni4xMWExNiAxNiAwIDAgMCAxNS43NS0xLjE0YTggOCAwIDAgMCAuNzQtLjU2TDE2OC44
+          OSAxNTJsNDcgMjEuMDVoLjExQTQwLjIxIDQwLjIxIDAgMCAxIDE3NiAyMDgiLCAibm9uemVybyJdLCAic29mdGdyYW1fdGFiX2Nh
+          bGxzX2FjdGl2ZSI6IFsiMCAwIDI1NiAyNTYiLCAiTTIzMS44OCAxNzUuMDhBNTYuMjYgNTYuMjYgMCAwIDEgMTc2IDIyNEM5Ni42
+          IDIyNCAzMiAxNTkuNCAzMiA4MGE1Ni4yNiA1Ni4yNiAwIDAgMSA0OC45Mi01NS44OGExNiAxNiAwIDAgMSAxNi42MiA5LjUybDIx
+          LjEyIDQ3LjE1di4xMkExNiAxNiAwIDAgMSAxMTcuMzkgOTZjLS4xOC4yNy0uMzcuNTItLjU3Ljc3TDk2IDEyMS40NWM3LjQ5IDE1
+          LjIyIDIzLjQxIDMxIDM4LjgzIDM4LjUxbDI0LjM0LTIwLjcxYTggOCAwIDAgMSAuNzUtLjU2YTE2IDE2IDAgMCAxIDE1LjE3LTEu
+          NGwuMTMuMDZsNDcuMTEgMjEuMTFhMTYgMTYgMCAwIDEgOS41NSAxNi42MiIsICJub256ZXJvIl0sICJzb2Z0Z3JhbV90YWJfc2V0
+          dGluZ3MiOiBbIjAgMCAyNTYgMjU2IiwgIk0xMjggODBhNDggNDggMCAxIDAgNDggNDhhNDguMDUgNDguMDUgMCAwIDAtNDgtNDht
+          MCA4MGEzMiAzMiAwIDEgMSAzMi0zMmEzMiAzMiAwIDAgMS0zMiAzMm04OC0yOS44NHEuMDYtMi4xNiAwLTQuMzJsMTQuOTItMTgu
+          NjRhOCA4IDAgMCAwIDEuNDgtNy4wNmExMDcuMiAxMDcuMiAwIDAgMC0xMC44OC0yNi4yNWE4IDggMCAwIDAtNi0zLjkzbC0yMy43
+          Mi0yLjY0cS0xLjQ4LTEuNTYtMy0zTDE4NiA0MC41NGE4IDggMCAwIDAtMy45NC02YTEwNy43IDEwNy43IDAgMCAwLTI2LjI1LTEw
+          Ljg3YTggOCAwIDAgMC03LjA2IDEuNDlMMTMwLjE2IDQwaC00LjMyTDEwNy4yIDI1LjExYTggOCAwIDAgMC03LjA2LTEuNDhhMTA3
+          LjYgMTA3LjYgMCAwIDAtMjYuMjUgMTAuODhhOCA4IDAgMCAwLTMuOTMgNmwtMi42NCAyMy43NnEtMS41NiAxLjQ5LTMgM0w0MC41
+          NCA3MGE4IDggMCAwIDAtNiAzLjk0YTEwNy43IDEwNy43IDAgMCAwLTEwLjg3IDI2LjI1YTggOCAwIDAgMCAxLjQ5IDcuMDZMNDAg
+          MTI1Ljg0djQuMzJMMjUuMTEgMTQ4LjhhOCA4IDAgMCAwLTEuNDggNy4wNmExMDcuMiAxMDcuMiAwIDAgMCAxMC44OCAyNi4yNWE4
+          IDggMCAwIDAgNiAzLjkzbDIzLjcyIDIuNjRxMS40OSAxLjU2IDMgM0w3MCAyMTUuNDZhOCA4IDAgMCAwIDMuOTQgNmExMDcuNyAx
+          MDcuNyAwIDAgMCAyNi4yNSAxMC44N2E4IDggMCAwIDAgNy4wNi0xLjQ5TDEyNS44NCAyMTZxMi4xNi4wNiA0LjMyIDBsMTguNjQg
+          MTQuOTJhOCA4IDAgMCAwIDcuMDYgMS40OGExMDcuMiAxMDcuMiAwIDAgMCAyNi4yNS0xMC44OGE4IDggMCAwIDAgMy45My02bDIu
+          NjQtMjMuNzJxMS41Ni0xLjQ4IDMtM2wyMy43OC0yLjhhOCA4IDAgMCAwIDYtMy45NGExMDcuNyAxMDcuNyAwIDAgMCAxMC44Ny0y
+          Ni4yNWE4IDggMCAwIDAtMS40OS03LjA2Wm0tMTYuMS02LjVhNzQgNzQgMCAwIDEgMCA4LjY4YTggOCAwIDAgMCAxLjc0IDUuNDhs
+          MTQuMTkgMTcuNzNhOTEuNiA5MS42IDAgMCAxLTYuMjMgMTVsLTIyLjYgMi41NmE4IDggMCAwIDAtNS4xIDIuNjRhNzQgNzQgMCAw
+          IDEtNi4xNCA2LjE0YTggOCAwIDAgMC0yLjY0IDUuMWwtMi41MSAyMi41OGE5MS4zIDkxLjMgMCAwIDEtMTUgNi4yM2wtMTcuNzQt
+          MTQuMTlhOCA4IDAgMCAwLTUtMS43NWgtLjQ4YTc0IDc0IDAgMCAxLTguNjggMGE4IDggMCAwIDAtNS40OCAxLjc0bC0xNy43OCAx
+          NC4yYTkxLjYgOTEuNiAwIDAgMS0xNS02LjIzTDgyLjg5IDE4N2E4IDggMCAwIDAtMi42NC01LjFhNzQgNzQgMCAwIDEtNi4xNC02
+          LjE0YTggOCAwIDAgMC01LjEtMi42NGwtMjIuNTgtMi41MmE5MS4zIDkxLjMgMCAwIDEtNi4yMy0xNWwxNC4xOS0xNy43NGE4IDgg
+          MCAwIDAgMS43NC01LjQ4YTc0IDc0IDAgMCAxIDAtOC42OGE4IDggMCAwIDAtMS43NC01LjQ4TDQwLjIgMTAwLjQ1YTkxLjYgOTEu
+          NiAwIDAgMSA2LjIzLTE1TDY5IDgyLjg5YTggOCAwIDAgMCA1LjEtMi42NGE3NCA3NCAwIDAgMSA2LjE0LTYuMTRBOCA4IDAgMCAw
+          IDgyLjg5IDY5bDIuNTEtMjIuNTdhOTEuMyA5MS4zIDAgMCAxIDE1LTYuMjNsMTcuNzQgMTQuMTlhOCA4IDAgMCAwIDUuNDggMS43
+          NGE3NCA3NCAwIDAgMSA4LjY4IDBhOCA4IDAgMCAwIDUuNDgtMS43NGwxNy43Ny0xNC4xOWE5MS42IDkxLjYgMCAwIDEgMTUgNi4y
+          M0wxNzMuMTEgNjlhOCA4IDAgMCAwIDIuNjQgNS4xYTc0IDc0IDAgMCAxIDYuMTQgNi4xNGE4IDggMCAwIDAgNS4xIDIuNjRsMjIu
+          NTggMi41MWE5MS4zIDkxLjMgMCAwIDEgNi4yMyAxNWwtMTQuMTkgMTcuNzRhOCA4IDAgMCAwLTEuNzQgNS41M1oiLCAibm9uemVy
+          byJdfQpyZXMgPSBvcy5wYXRoLmpvaW4oUk9PVCwgIlRNZXNzYWdlc1Byb2ovc3JjL21haW4vcmVzL2RyYXdhYmxlIikKb3MubWFr
+          ZWRpcnMocmVzLCBleGlzdF9vaz1UcnVlKQpmb3IgbmFtZSwgKHZiLCBkLCBydWxlKSBpbiBJQ09OUy5pdGVtcygpOgogICAgdngs
+          IHZ5LCB2dywgdmggPSBbZmxvYXQoeCkgZm9yIHggaW4gdmIuc3BsaXQoKV0KICAgIHMgPSAyNC4wIC8gbWF4KHZ3LCB2aCkKICAg
+          IHB3LCBwaCA9IDI0LjAgLyBzLCAyNC4wIC8gcwogICAgdHgsIHR5ID0gKHB3IC0gdncpIC8gMiAtIHZ4LCAocGggLSB2aCkgLyAy
+          IC0gdnkKICAgIHhtbCA9ICgnPD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz5cbjx2ZWN0b3IgeG1sbnM6YW5k
+          cm9pZD0iaHR0cDovL3NjaGVtYXMuYW5kcm9pZC5jb20vYXBrL3Jlcy9hbmRyb2lkIlxuJwogICAgICAgICAgICcgICAgYW5kcm9p
+          ZDp3aWR0aD0iMjRkcCIgYW5kcm9pZDpoZWlnaHQ9IjI0ZHAiIGFuZHJvaWQ6dmlld3BvcnRXaWR0aD0iJWciIGFuZHJvaWQ6dmll
+          d3BvcnRIZWlnaHQ9IiVnIj5cbicKICAgICAgICAgICAnICAgIDxncm91cCBhbmRyb2lkOnRyYW5zbGF0ZVg9IiVnIiBhbmRyb2lk
+          OnRyYW5zbGF0ZVk9IiVnIj5cbicKICAgICAgICAgICAnICAgICAgICA8cGF0aCBhbmRyb2lkOmZpbGxDb2xvcj0iI0ZGRkZGRkZG
+          IiVzIGFuZHJvaWQ6cGF0aERhdGE9IiVzIi8+XG4gICAgPC9ncm91cD5cbjwvdmVjdG9yPlxuJwogICAgICAgICAgICUgKHB3LCBw
+          aCwgdHgsIHR5LCAnIGFuZHJvaWQ6ZmlsbFR5cGU9ImV2ZW5PZGQiJyBpZiBydWxlID09ICJldmVub2RkIiBlbHNlICIiLCBkKSkK
+          ICAgIG9wZW4ob3MucGF0aC5qb2luKHJlcywgbmFtZSArICIueG1sIiksICJ3IiwgZW5jb2Rpbmc9InV0Zi04IiwgbmV3bGluZT0i
+          XG4iKS53cml0ZSh4bWwpCnByaW50KCJkb2NrIGljb25zIHdyaXR0ZW46IiwgbGVuKElDT05TKSkKCnAgPSBvcy5wYXRoLmpvaW4o
+          Uk9PVCwgIlRNZXNzYWdlc1Byb2ovc3JjL21haW4vamF2YS9vcmcvdGVsZWdyYW0vdWkvQ29tcG9uZW50cy9nbGFzcy9HbGFzc1Rh
+          YlZpZXcuamF2YSIpCnMgPSBvcGVuKHAsIGVuY29kaW5nPSJ1dGYtOCIsIG5ld2xpbmU9IiIpLnJlYWQoKQoKCmRlZiBzdWIob2xk
+          LCBuZXcsIGNvdW50PTEpOgogICAgZ2xvYmFsIHMKICAgIGFzc2VydCBzLmNvdW50KG9sZCkgPT0gY291bnQsICJHbGFzc1RhYlZp
+          ZXc6IGV4cGVjdGVkICVkIG9mICVyLCBmb3VuZCAlZCIgJSAoY291bnQsIG9sZFs6NzBdLCBzLmNvdW50KG9sZCkpCiAgICBzID0g
+          cy5yZXBsYWNlKG9sZCwgbmV3KQoKCiMgdGhlIGZvdXIgbWFpbiB0YWJzIGJlY29tZSBzdGF0aWMgdHdvLXN0YXRlIGljb25zCnN1
+          YigiICAgICAgICBDT05UQUNUUyhSLnJhdy50YWJfY29udGFjdHMpLCIsICIgICAgICAgIENPTlRBQ1RTKFRhYkFuaW1hdGlvblR5
+          cGUuU1RBVElDLCBSLmRyYXdhYmxlLnNvZnRncmFtX3RhYl9jb250YWN0cywgUi5kcmF3YWJsZS5zb2Z0Z3JhbV90YWJfY29udGFj
+          dHNfYWN0aXZlKSwiKQpzdWIoIiAgICAgICAgQ0FMTFMoUi5yYXcudGFiX2NhbGxzKSwiLCAiICAgICAgICBDQUxMUyhUYWJBbmlt
+          YXRpb25UeXBlLlNUQVRJQywgUi5kcmF3YWJsZS5zb2Z0Z3JhbV90YWJfY2FsbHMsIFIuZHJhd2FibGUuc29mdGdyYW1fdGFiX2Nh
+          bGxzX2FjdGl2ZSksIikKc3ViKCIgICAgICAgIENIQVRTKFIucmF3LnRhYl9jaGF0cyksIiwgIiAgICAgICAgQ0hBVFMoVGFiQW5p
+          bWF0aW9uVHlwZS5TVEFUSUMsIFIuZHJhd2FibGUuc29mdGdyYW1fdGFiX2NoYXRzLCBSLmRyYXdhYmxlLnNvZnRncmFtX3RhYl9j
+          aGF0c19hY3RpdmUpLCIpCnN1YigiICAgICAgICBTRVRUSU5HUyhSLnJhdy50YWJfc2V0dGluZ3MpLCIsICIgICAgICAgIFNFVFRJ
+          TkdTKFRhYkFuaW1hdGlvblR5cGUuU1RBVElDLCBSLmRyYXdhYmxlLnNvZnRncmFtX3RhYl9zZXR0aW5ncywgUi5kcmF3YWJsZS5z
+          b2Z0Z3JhbV90YWJfc2V0dGluZ3MpLCIpCnN1YigiICAgICAgICBwdWJsaWMgZmluYWwgQERyYXdhYmxlUmVzIGludCBpY29uU3Rh
+          dGljO1xuIiwgIiAgICAgICAgcHVibGljIGZpbmFsIEBEcmF3YWJsZVJlcyBpbnQgaWNvblN0YXRpYztcbiAgICAgICAgcHVibGlj
+          IGZpbmFsIEBEcmF3YWJsZVJlcyBpbnQgaWNvblN0YXRpY1NlbGVjdGVkO1xuIikKcywgbiA9IHJlLnN1Ym4ociIoP20pXiAgICAg
+          ICAgICAgIHRoaXNcLmljb25TdGF0aWMgPSAtMTtcbiIsICIgICAgICAgICAgICB0aGlzLmljb25TdGF0aWMgPSAtMTtcbiAgICAg
+          ICAgICAgIHRoaXMuaWNvblN0YXRpY1NlbGVjdGVkID0gLTE7XG4iLCBzKQphc3NlcnQgbiA9PSAzLCBuCnN1YigiIiIgICAgICAg
+          ICAgICB9IGVsc2UgewogICAgICAgICAgICAgICAgdGhpcy5pY29uU3RhdGljID0gaWNvbjsKICAgICAgICAgICAgICAgIHRoaXMu
+          aWNvblRvRmlsbGVkID0gLTE7CiAgICAgICAgICAgICAgICB0aGlzLmljb25Ub091dGxpbmUgPSAtMTsKICAgICAgICAgICAgfQoi
+          IiIsICIiIiAgICAgICAgICAgIH0gZWxzZSB7CiAgICAgICAgICAgICAgICB0aGlzLmljb25TdGF0aWMgPSBpY29uOwogICAgICAg
+          ICAgICAgICAgdGhpcy5pY29uVG9GaWxsZWQgPSAtMTsKICAgICAgICAgICAgICAgIHRoaXMuaWNvblRvT3V0bGluZSA9IC0xOwog
+          ICAgICAgICAgICB9CiAgICAgICAgICAgIHRoaXMuaWNvblN0YXRpY1NlbGVjdGVkID0gLTE7CiIiIikKc3ViKCIiIiAgICAgICAg
+          VGFiQW5pbWF0aW9uKGludCBpY29uUmVzKSB7IiIiLCAiIiIgICAgICAgIFRhYkFuaW1hdGlvbihUYWJBbmltYXRpb25UeXBlIHR5
+          cGUsIGludCBpY29uLCBpbnQgaWNvblNlbGVjdGVkKSB7CiAgICAgICAgICAgIHRoaXMuaWNvblN0YXRpYyA9IGljb247CiAgICAg
+          ICAgICAgIHRoaXMuaWNvblN0YXRpY1NlbGVjdGVkID0gaWNvblNlbGVjdGVkOwogICAgICAgICAgICB0aGlzLmljb25Ub0ZpbGxl
+          ZCA9IC0xOwogICAgICAgICAgICB0aGlzLmljb25Ub091dGxpbmUgPSAtMTsKICAgICAgICAgICAgdGhpcy5lbmRGcmFtZU1pZCA9
+          IC0xOwogICAgICAgICAgICB0aGlzLmVuZEZyYW1lRW5kID0gLTE7CiAgICAgICAgfQoKICAgICAgICBUYWJBbmltYXRpb24oaW50
+          IGljb25SZXMpIHsiIiIpCnN1YigiIiIgICAgICAgIGlmICh0YWJBbmltYXRpb24uaWNvblN0YXRpYyAhPSAtMSkgewogICAgICAg
+          ICAgICBpbWFnZVZpZXcuc2V0SW1hZ2VSZXNvdXJjZSh0YWJBbmltYXRpb24uaWNvblN0YXRpYyk7IiIiLCAiIiIgICAgICAgIGlm
+          ICh0YWJBbmltYXRpb24uaWNvblN0YXRpYyAhPSAtMSkgewogICAgICAgICAgICBpZiAodGFiQW5pbWF0aW9uLmljb25TdGF0aWNT
+          ZWxlY3RlZCAhPSAtMSkgewogICAgICAgICAgICAgICAgaW1hZ2VWaWV3LnNldFNjYWxlVHlwZShhbmRyb2lkLndpZGdldC5JbWFn
+          ZVZpZXcuU2NhbGVUeXBlLkNFTlRFUik7CiAgICAgICAgICAgIH0KICAgICAgICAgICAgaW1hZ2VWaWV3LnNldEltYWdlUmVzb3Vy
+          Y2UoaXNTZWxlY3RlZCAmJiB0YWJBbmltYXRpb24uaWNvblN0YXRpY1NlbGVjdGVkICE9IC0xID8gdGFiQW5pbWF0aW9uLmljb25T
+          dGF0aWNTZWxlY3RlZCA6IHRhYkFuaW1hdGlvbi5pY29uU3RhdGljKTsiIiIpCm9wZW4ocCwgInciLCBlbmNvZGluZz0idXRmLTgi
+          LCBuZXdsaW5lPSIiKS53cml0ZShzKQpwcmludCgiR2xhc3NUYWJWaWV3IHBhdGNoZWQiKQo=
+          HERMES_D_5_1_1
+      - name: Upload
+        uses: actions/upload-artifact@v4
+        with:
+          name: hermes-data-5-1
+          path: ${{ runner.temp }}/d
+          retention-days: 1
+          if-no-files-found: error
+
+  dock:
+    needs: ['data51']
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Get branding patch
+        uses: actions/download-artifact@v4
+        with:
+          name: hermes-patch-1
+          path: ${{ runner.temp }}/p1
+
+      - name: Apply branding patch (base for this step)
+        run: |
+          git apply --binary --whitespace=nowarn "$RUNNER_TEMP/p1/hermes-1.patch"
+          git add -A
+          git -c user.name=hermes -c user.email=hermes@localhost commit -q -m "hermes branding"
+
+      - name: Download embedded files
+        uses: actions/download-artifact@v4
+        with:
+          pattern: hermes-data-5-*
+          merge-multiple: true
+          path: ${{ runner.temp }}/dl
+
+      - name: Assemble embedded files
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/hermes-assets" "$RUNNER_TEMP/sw" "$RUNNER_TEMP/sgj"
+          cat "$RUNNER_TEMP/dl/dock.py".* | base64 -d > "$RUNNER_TEMP/dock.py"
+
+
+      - name: Apply dock icons
+        run: |
+          python3 "$RUNNER_TEMP/dock.py" "$GITHUB_WORKSPACE"
+
+      - name: Export patch
+        run: |
+          git add -A
+          git diff --cached --binary > "$RUNNER_TEMP/hermes-4.patch"
+          ls -la "$RUNNER_TEMP/hermes-4.patch"
+
+      - name: Upload patch
+        uses: actions/upload-artifact@v4
+        with:
+          name: hermes-patch-4
+          path: ${{ runner.temp }}/hermes-4.patch
+          retention-days: 3
+          if-no-files-found: error
